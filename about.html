@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About · r03922123</title>
-<meta name="description" content="Jie-Hong Lin, applied scientist: work on generative audio, speech, detection and medical imaging.">
+<meta name="description" content="Jie-Hong Lin, applied scientist: evaluating models for speech, generative audio, medical imaging and a ski-trip planning assistant.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%23dc2626%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <link rel="preload" href="/fonts/source-serif-4/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,9 +22,9 @@
 <main class="about">
 <section class="intro">
   <h1>Jie-Hong Lin</h1>
-  <p>Applied scientist. For five-plus years I have built and tuned models that have to work under
-  hard constraints: a streaming latency budget, a recall floor fixed by policy, a few hundred labels. The
-  work spans generative audio, Japanese speech, ad-creative integrity and medical imaging.</p>
+  <p>I’m an applied scientist with over five years of experience in computer vision, speech and generative audio.
+  I design evaluations around the decisions people use models to make. For an ad reviewer, that meant
+  measuring how many false alarms we could prevent while still catching the share of violations required by policy.</p>
   <p>This site is where I write up what I learn, with the code and numbers behind it.</p>
   <p class="contact"><a href="mailto:csam020410@gmail.com">Email</a> · <a href="https://linkedin.com/in/jie-hong-lin">LinkedIn</a> · <a href="https://github.com/r03922123">GitHub</a></p>
 </section>
@@ -35,14 +35,15 @@
   <div class="role-head"><h3>KKCompany</h3><span>May 2023 – Jul 2025</span></div>
   <div class="role-sub"><span>Applied Scientist, Applied Data Science</span><span>Taipei, Taiwan</span></div>
   <ul>
-    <li><b>Best-of-N music generation at ~42% less compute.</b> On a self-hosted MusicGen pipeline (audiocraft,
-    PyTorch, batched GPU generation), I scored the partial candidates against the prompt with CLAP at the
-    10 s and 20 s marks of a 30 s clip and dropped the weaker half each time (8 → 4 → 2), with no noticeable drop in the final CLAP score
-    or in listening. <a href="/musicgen-prune-inference/">Write-up</a>.</li>
-    <li><b>Fixing product names in live Japanese captions.</b> For an automotive client, a post-correction
-    layer on Azure speech-to-text fixes mis-transcribed product terms against the client's error table: Janome
-    tokenization, katakana normalization and RapidFuzz matching over a 1–3 morpheme window, inside a sub-50 ms
-    streaming budget on client-owned hardware. The platform team deployed it.</li>
+    <li><b>Generating music with fewer candidate segments.</b> In a MusicGen research pipeline, I started
+    eight clips for each prompt. Every ten seconds I used CLAP to score how well each clip matched the prompt
+    and kept the stronger half for the next round. Finishing a 30-second clip took 14 candidate segments
+    (8 + 4 + 2) instead of 24, about 42% less generation work by segment count.
+    <a href="/musicgen-prune-inference/">How the pruning works</a>.</li>
+    <li><b>Correcting product names in live Japanese captions.</b> For an automotive client, I matched
+    speech-to-text output against known product terms and tuned the matching threshold on examples that
+    included correctly transcribed sentences. The correction step reduced the logged product-term errors
+    from 100 to 20 within a streaming budget of under 50 ms. The platform team deployed it.</li>
   </ul>
 </section>
 
@@ -50,12 +51,13 @@
   <div class="role-head"><h3>TikTok</h3><span>Mar 2022 – Jul 2022</span></div>
   <div class="role-sub"><span>Algorithm Engineer, Trust &amp; Safety</span><span>Singapore</span></div>
   <ul>
-    <li><b>Higher precision at a fixed recall floor.</b> On the ad-creative smoking-violation model, an
-    anchor-free YOLOX detector over sampled video frames, precision rose ~25 points at the recall floor set
-    by policy, which cut the model's false positives by roughly two thirds across 50+ markets.</li>
-    <li><b>Training data for a very rare positive class.</b> Positive oversampling, hard negatives mined from
-    production near-misses, and a loss that down-weights the mass of easy negatives. The model returned
-    localized detections, not bare scores, to the internal reviewer tool.</li>
+    <li><b>Fewer false alarms for ad reviewers.</b> Across 50+ markets, I raised precision on smoking
+    violations by about 25 percentage points over the production ResNet classifier at the same required
+    recall. I used YOLOX to locate violations in video frames, then retrained it on false alarms that
+    reviewers had verified.</li>
+    <li><b>Rolling out two safety models.</b> I evaluated the weapon classifier and smoking detector on
+    data with the real mix of violations and ordinary ads. We compared predictions on live traffic
+    before gradually rolling each model out to all traffic.</li>
   </ul>
 </section>
 
@@ -70,6 +72,18 @@
     CT triage prototype, plus windowing presets and a multi-reader adjudication protocol co-designed with
     board-certified radiologists in weekly sessions. The protocol became the team's labeling standard for
     later datasets.</li>
+  </ul>
+</section>
+
+<h2>Selected project</h2>
+<section class="role">
+  <div class="role-head"><h3>Hakuba ski-trip planner</h3></div>
+  <ul>
+    <li>I designed a test for an assistant that can use five read-only tools to answer questions such as
+    which shuttle to catch. The test checks when the assistant calls a tool and which one it chooses.
+    I checked the scoring rules against known wrong answers and included a run with deliberately broken
+    tools. On November 26, 2026, the assistant passed 40 of 41 questions.
+    <a href="https://github.com/r03922123/jp_ski_map">Project on GitHub</a>.</li>
   </ul>
 </section>
 

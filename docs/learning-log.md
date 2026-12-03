@@ -2,6 +2,15 @@
 
 The three most important whys of each change, newest first. Each heading reads `<date> · <phase>: <title>`.
 
+## 2026-12-04 · build: update the public Applied Scientist résumé
+
+1. Counting ten-second segments makes the music result reproducible. Eight candidates, then four, then two
+   cost 14 segments against a baseline of 24. Timing the pipeline would answer a different question.
+2. A percentage needs its population. The caption correction fixed 80 of 100 logged product-term errors.
+   A reader can use that count to judge coverage of known errors. Overall caption accuracy needs its own test.
+3. A grader needs a check of its own, like an answer key tried on a deliberately wrong solution. The ski
+   planner used known wrong answers and a broken-tools control. Dating the 40-of-41 result ties it to one run.
+
 ## 2026-11-11 · build: resume-book, an unlisted book behind the room
 
 1. **Hidden is not private, so write the check both ways.** `/book/` is reached only from a book in the room,
