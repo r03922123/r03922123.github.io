@@ -68,10 +68,10 @@
     <li><b>CT stroke triage from 500 labeled volumes.</b> A 2.5D CNN encoder pretrained on ~750K
     hemorrhage-labeled CT slices (RSNA), through a DICOM preprocessing pipeline, with a transformer over the
     slice embeddings for cross-slice context: 0.88 slice-level AUC on a held-out set split by patient.</li>
-    <li><b>Review tooling built with radiologists.</b> A Grad-CAM tool that showed slice-level attention for a
-    CT triage prototype, plus windowing presets and a multi-reader adjudication protocol co-designed with
-    board-certified radiologists in weekly sessions. The protocol became the team's labeling standard for
-    later datasets.</li>
+    <li><b>A review tool for radiologists.</b> I built a prototype that showed where the model responded
+    on a CT slice and which other slices it drew on. In weekly sessions, the radiologists and I designed
+    display presets and a process for resolving disagreements between readers. The radiologists reported
+    that the prototype roughly halved their review time.</li>
   </ul>
 </section>
 
